@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_add"
+        android:shortcutId="add_course"
+        android:shortcutLongLabel="@string/shortcut_add_long"
+        android:shortcutShortLabel="@string/shortcut_add_short">
+        <intent
+            android:action="com.lelv.timetable.action.OPEN_ADD_COURSE"
+            android:targetClass="com.lelv.timetable.ui.MainActivity"
+            android:targetPackage="com.lelv.timetable" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_settings"
+        android:shortcutId="settings"
+        android:shortcutLongLabel="@string/shortcut_settings_long"
+        android:shortcutShortLabel="@string/shortcut_settings_short">
+        <intent
+            android:action="com.lelv.timetable.action.OPEN_SETTINGS"
+            android:targetClass="com.lelv.timetable.ui.MainActivity"
+            android:targetPackage="com.lelv.timetable" />
+    </shortcut>
+</shortcuts>

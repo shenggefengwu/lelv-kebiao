@@ -1,0 +1,30 @@
+# ── Android / Gradle 构建产物 ────────────────────────────────
+*.iml
+.gradle/
+.kotlin/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# ── 本地配置与签名密钥（绝对不要提交）──────────────────────
+local.properties
+keystore.properties
+keystore/
+*.jks
+*.keystore
+
+# ── IDE ─────────────────────────────────────────────────────
+.idea/
+*.hprof
+
+# ── 系统 / 日志 ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+hs_err_pid*.log
+replay_pid*.log

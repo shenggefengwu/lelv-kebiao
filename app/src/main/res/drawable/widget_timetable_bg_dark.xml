@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  乐律课表 · 桌面卡片矢量外壳（深色 · 固定主题）
+  与 drawable-night/widget_timetable_bg.xml（深色）内容相同，但**放在 drawable/ 不带 -night 限定符**，
+  因此无论系统当前是深色还是浅色，只要 RemoteViews 显式 setBackgroundResource(R.drawable.widget_timetable_bg_dark)，
+  桌面拿到的就一定是深色外壳，与同时下发的深色内容位图永远配套（v1.0.2 修复「后台切深浅色后外壳与位图错色」）。
+  配方：底色渐变 #16233A → #0E1728；右上光晕 #6EC1FF 26%；左下尾光 #AFC6FF 14%；圆角 26dp；描边 #2EFFFFFF。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. 夜幕渐变底 -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="270"
+                android:endColor="#0E1728"
+                android:startColor="#16233A" />
+        </shape>
+    </item>
+
+    <!-- 2. 右上角冰蓝光晕（accent 26%） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0.94"
+                android:centerY="0"
+                android:endColor="#006EC1FF"
+                android:gradientRadius="300dp"
+                android:startColor="#426EC1FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 3. 左下角淡紫尾光（#AFC6FF 14%） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0"
+                android:centerY="1"
+                android:endColor="#00AFC6FF"
+                android:gradientRadius="200dp"
+                android:startColor="#24AFC6FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 4. 1dp 玻璃描边（内缩 0.5dp） -->
+    <item
+        android:bottom="0.5dp"
+        android:left="0.5dp"
+        android:right="0.5dp"
+        android:top="0.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="25.5dp" />
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="1dp"
+                android:color="#2EFFFFFF" />
+        </shape>
+    </item>
+</layer-list>

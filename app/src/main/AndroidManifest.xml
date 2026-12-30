@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 上课提醒通知（Android 13+ 运行时权限） -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 课前/上课/下课闹钟尽量准点；没有授权时自动降级为 setAndAllowWhileIdle -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!-- Android 13+：上课提醒是本应用的核心功能（日历/课程表类提醒），声明后系统自动授予精确闹钟，
+         不用用户再去系统设置里手动打开「闹钟和提醒」，课前一分钟才不会被系统延后成半小时 -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <!-- 自动进入上课模式（勿扰） -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <!-- 重启 / 系统时间变化后重排提醒与桌面卡片 -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- 电池优化白名单入口（可选，由用户在系统设置里确认） -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <!-- v1.0.2：上课提醒改为「弹窗通知」—— 锁屏/息屏时用 fullScreenIntent 直接拉起提醒弹窗；
+         解锁使用时系统会把它降级成横幅 heads-up 弹窗，两者都是弹窗。Android 14+ 如未授予「全屏通知」
+         权限，系统自动退回横幅弹窗，不会丢提醒；设置页「权限与系统」里可一键去授权。 -->
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <!-- 教务网站导入：只在 WebView 里访问学校教务站点 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".TimetableApp"
+        android:allowBackup="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.LeLvTimetable">
+
+        <!-- 主界面：打开即课表周视图；设置页在同一 Activity 内切换 -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- 教务网站导入：WebView 登录强智教务并只读解析课表 -->
+        <activity
+            android:name=".ui.scene.SchoolImportActivity"
+            android:configChanges="keyboard|keyboardHidden|orientation|screenSize|smallestScreenSize|screenLayout|uiMode"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- v1.0.2 上课提醒弹窗（fullScreenIntent 落点）：锁屏/息屏时在锁屏之上显示玻璃弹窗卡片，
+             解锁使用时系统会改弹横幅 heads-up。独立任务、不进最近任务，点「知道了 / 打开课表」即结束。 -->
+        <activity
+            android:name=".ui.reminder.ReminderPopupActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTop"
+            android:showWhenLocked="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.LeLvTimetable.Popup"
+            android:turnScreenOn="true" />
+
+        <!-- 课表闹钟：课前提醒 / 上课了 / 下课了 -->
+        <receiver
+            android:name=".core.timetable.ClassReminderReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.lelv.timetable.action.CLASS_SOON" />
+                <action android:name="com.lelv.timetable.action.CLASS_START" />
+                <action android:name="com.lelv.timetable.action.CLASS_END" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 自适应课表桌面卡片 -->
+        <receiver
+            android:name=".widget.TimetableWidgetProvider"
+            android:enabled="true"
+            android:exported="true"
+            android:label="@string/widget_timetable_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="com.lelv.timetable.action.WIDGET_REFRESH" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/timetable_widget_info" />
+        </receiver>
+
+        <!-- 系统时间 / 重启 / 覆盖安装后重排桌面卡片与提醒 -->
+        <receiver
+            android:name=".widget.WidgetRefreshReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.DATE_CHANGED" />
+                <action android:name="android.intent.action.LOCALE_CHANGED" />
+                <action android:name="com.lelv.timetable.action.WIDGET_TICK" />
+            </intent-filter>
+        </receiver>
+
+        <!-- 一键添加桌面卡片的结果回调（纯提示，不改数据） -->
+        <receiver
+            android:name=".widget.PinWidgetResultReceiver"
+            android:enabled="true"
+            android:exported="false" />
+    </application>
+</manifest>

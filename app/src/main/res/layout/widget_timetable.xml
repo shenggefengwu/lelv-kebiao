@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  乐律课表 · 自适应课表桌面卡片（v1.0.2）
+
+  · 外壳：由 TimetableWidgetProvider.buildViews 按渲染时的深浅色**显式** setBackgroundResource
+    （R.drawable.widget_timetable_bg_light / widget_timetable_bg_dark，都不带 -night 限定符）；
+    根布局本身不设 android:background —— 避免系统切深浅色时桌面只换壳不换图，出现「浅壳配深色字、字发白」。
+  · 内容：TimetableWidgetRenderer(withShell = false) 渲染的透明底内容位图，颜色与外壳同一时刻成对生成；
+  · scaleType = fitCenter —— 只做等比缩放、居中留白，绝不会像 fitXY 那样把文字 / 图形拉扁或拉长。
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_timetable_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_timetable_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_timetable_label"
+        android:scaleType="fitCenter" />
+</FrameLayout>

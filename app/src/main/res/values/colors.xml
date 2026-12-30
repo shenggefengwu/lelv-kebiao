@@ -1,0 +1,5 @@
+<resources>
+    <color name="window_bg_light">#E7EEFC</color>
+    <color name="window_bg_dark">#0B1220</color>
+    <color name="widget_shell_light">#F4F8FF</color>
+</resources>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  乐律课表 · 桌面卡片矢量外壳（浅色 · 固定主题）
+  与 drawable-night/widget_timetable_bg.xml（深色）内容相同，只是**不跟随系统夜间模式自动切换**。
+
+  v1.0.2：桌面卡片由「固定浅/深外壳资源」+「同色调内容位图」成对下发（见 TimetableWidgetProvider.buildViews）。
+  原因：Android 12+ 会把缓存进程冻结，用户在后台切系统深浅色时 App 来不及重绘位图，
+  而桌面会用系统夜间模式重新解析 RemoteViews 里的 android:background → 外壳变浅、位图还是深色 → 字发白看不清。
+  改成按渲染时的 dark 显式 setBackgroundResource(..._light / ..._dark) 后，外壳与位图永远成对，不会错色；
+  等 App 进程恢复/打开时再整张换成另一套。改色 / 改圆角时三处必须一起改：
+    · 本文件（浅色外壳）与 drawable/widget_timetable_bg_dark.xml（深色外壳）
+    · TimetableWidgetRenderer.drawShell（Kotlin）
+    · WidgetShell.kt（Compose 预览）
+  配方：底色渐变 #FAFCFF → #ECF3FE；右上光晕 #1864AB 14%；左下尾光 #AFC6FF 24%；圆角 26dp；描边 #D2E1F3。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. 冷雾渐变底 -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="270"
+                android:endColor="#ECF3FE"
+                android:startColor="#FAFCFF" />
+        </shape>
+    </item>
+
+    <!-- 2. 右上角冰蓝光晕（accent 14%） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0.94"
+                android:centerY="0"
+                android:endColor="#001864AB"
+                android:gradientRadius="300dp"
+                android:startColor="#241864AB"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 3. 左下角淡紫尾光（#AFC6FF 24%） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0"
+                android:centerY="1"
+                android:endColor="#00AFC6FF"
+                android:gradientRadius="200dp"
+                android:startColor="#3DAFC6FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 4. 1dp 玻璃描边（内缩 0.5dp） -->
+    <item
+        android:bottom="0.5dp"
+        android:left="0.5dp"
+        android:right="0.5dp"
+        android:top="0.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="25.5dp" />
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="1dp"
+                android:color="#D2E1F3" />
+        </shape>
+    </item>
+</layer-list>

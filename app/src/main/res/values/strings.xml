@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">乐律课表</string>
+    <string name="widget_timetable_label">乐律课表 · 自适应课表</string>
+    <string name="widget_timetable_desc">桌面上直接看课表：可自由拉伸大小，自动在「下一节 / 今日课程 / 整周课表」之间切换。</string>
+    <string name="shortcut_settings_short">设置</string>
+    <string name="shortcut_settings_long">打开乐律课表设置</string>
+    <string name="shortcut_add_short">新增课程</string>
+    <string name="shortcut_add_long">新增一门课程</string>
+</resources>

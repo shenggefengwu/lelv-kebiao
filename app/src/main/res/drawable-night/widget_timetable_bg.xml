@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  乐律课表 · 桌面卡片矢量外壳（深色）
+  与 TimetableWidgetRenderer.drawShell（Kotlin）和 WidgetShell.kt（Compose 预览）同一配方：
+    · 底色渐变  bgTop #16233A → bgBottom #0E1728
+    · 右上光晕  accent #6EC1FF 26%
+    · 左下尾光  #AFC6FF 14%
+    · 圆角      26dp
+    · 描边      white 16% → #3A4E6B 85%，取 #2EFFFFFF
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 1. 夜幕渐变底 -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:angle="270"
+                android:endColor="#0E1728"
+                android:startColor="#16233A" />
+        </shape>
+    </item>
+
+    <!-- 2. 右上角冰蓝光晕（accent 26%） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0.94"
+                android:centerY="0"
+                android:endColor="#006EC1FF"
+                android:gradientRadius="300dp"
+                android:startColor="#426EC1FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 3. 左下角淡紫尾光（#AFC6FF 14%） -->
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="26dp" />
+            <gradient
+                android:centerX="0"
+                android:centerY="1"
+                android:endColor="#00AFC6FF"
+                android:gradientRadius="200dp"
+                android:startColor="#24AFC6FF"
+                android:type="radial" />
+        </shape>
+    </item>
+
+    <!-- 4. 1dp 玻璃描边 -->
+    <item
+        android:bottom="0.5dp"
+        android:left="0.5dp"
+        android:right="0.5dp"
+        android:top="0.5dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="25.5dp" />
+            <solid android:color="@android:color/transparent" />
+            <stroke
+                android:width="1dp"
+                android:color="#2EFFFFFF" />
+        </shape>
+    </item>
+</layer-list>

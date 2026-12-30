@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- 仅 debug 变体存在的验收播种器：adb 广播写入一份示例课表，release 包里没有这个组件。 -->
+        <receiver
+            android:name=".debug.DebugSeedReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.lelv.timetable.debug.SEED" />
+            </intent-filter>
+        </receiver>
+        <!-- 仅 debug：把桌面卡片各形态渲染成 PNG 到应用外部目录，供验收检查。 -->
+        <receiver
+            android:name=".debug.DebugPreviewReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.lelv.timetable.debug.DUMP_PREVIEWS" />
+                <action android:name="com.lelv.timetable.debug.DUMP_WIDGET_STATE" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

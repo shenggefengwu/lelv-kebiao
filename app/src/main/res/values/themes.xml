@@ -1,0 +1,21 @@
+<resources>
+    <!-- Compose 全权绘制界面，宿主主题只需无 ActionBar + 冷雾蓝窗口底色，避免冷启动白闪 -->
+    <style name="Theme.LeLvTimetable" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_bg_light</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <!-- v1.0.2 上课提醒弹窗（ReminderPopupActivity）：透明底 + 无系统遮罩，由 Compose 画半透明遮罩与玻璃卡片 -->
+    <style name="Theme.LeLvTimetable.Popup" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:backgroundDimEnabled">false</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
